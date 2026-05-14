@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — CLUELESS</title>
+  <meta name="description" content="Shop premium designer-driven streetwear. Graphic tees, hoodies, cargos and more.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <a href="index.html"><img src="assets/logo.png" alt="CLUELESS" class="nav-logo"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="active">Shop</a>
+    <a href="designers.html">Designers</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="nav-icon" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></a>
+    <a href="#" class="nav-icon"><i class="fa-regular fa-user"></i></a>
+    <a href="cart.html" class="nav-icon"><i class="fa-solid fa-bag-shopping"></i><span class="badge">0</span></a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="designers.html">Designers</a><a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>Shop All</h1>
+  <p>Premium designer-driven streetwear — curated for the culture</p>
+</div>
+
+<div class="shop-filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="tee">T-Shirts</button>
+  <button class="filter-btn" data-filter="hoodie">Hoodies</button>
+  <button class="filter-btn" data-filter="bottom">Bottoms</button>
+  <button class="filter-btn" data-filter="accessory">Accessories</button>
+</div>
+
+<section class="section">
+  <div class="products-grid">
+    <div class="product-card" data-category="tee">
+      <span class="product-badge">New</span>
+      <img src="assets/tshirt1.png" alt="Glitch Art Tee" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Graphic Tee</p>
+        <h3 class="product-name">Glitch Art Oversized Tee</h3>
+        <div class="product-bottom">
+          <span class="product-price"><span class="old">₹2,499</span> ₹1,799</span>
+          <button class="product-cart-btn" onclick="addToCart('Glitch Art Tee',1799,'assets/tshirt1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tee">
+      <img src="assets/tshirt2.png" alt="Minimal Type Tee" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Graphic Tee</p>
+        <h3 class="product-name">Minimal Typography Tee</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹1,999</span>
+          <button class="product-cart-btn" onclick="addToCart('Minimal Type Tee',1999,'assets/tshirt2.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hoodie">
+      <span class="product-badge">Hot</span>
+      <img src="assets/hoodie1.png" alt="Shadow Hoodie" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Hoodie</p>
+        <h3 class="product-name">Shadow Embroidered Hoodie</h3>
+        <div class="product-bottom">
+          <span class="product-price"><span class="old">₹3,999</span> ₹2,999</span>
+          <button class="product-cart-btn" onclick="addToCart('Shadow Hoodie',2999,'assets/hoodie1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="bottom">
+      <img src="assets/cargo1.png" alt="Tactical Cargo" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Bottoms</p>
+        <h3 class="product-name">Tactical Cargo Pants</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹3,499</span>
+          <button class="product-cart-btn" onclick="addToCart('Tactical Cargo',3499,'assets/cargo1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tee">
+      <span class="product-badge">Limited</span>
+      <img src="assets/tshirt1.png" alt="Chaos Theory Tee" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Limited Edition</p>
+        <h3 class="product-name">Chaos Theory Drop</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹2,499</span>
+          <button class="product-cart-btn" onclick="addToCart('Chaos Theory Tee',2499,'assets/tshirt1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hoodie">
+      <img src="assets/hoodie1.png" alt="Void Hoodie" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Hoodie</p>
+        <h3 class="product-name">Void Pullover Hoodie</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹3,299</span>
+          <button class="product-cart-btn" onclick="addToCart('Void Hoodie',3299,'assets/hoodie1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="tee">
+      <img src="assets/tshirt2.png" alt="Neon Grid Tee" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Graphic Tee</p>
+        <h3 class="product-name">Neon Grid Oversized</h3>
+        <div class="product-bottom">
+          <span class="product-price"><span class="old">₹2,199</span> ₹1,599</span>
+          <button class="product-cart-btn" onclick="addToCart('Neon Grid Tee',1599,'assets/tshirt2.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="bottom">
+      <img src="assets/cargo1.png" alt="Stealth Joggers" class="product-img">
+      <div class="product-overlay"><button class="btn btn-sm btn-ghost">Quick View</button></div>
+      <div class="product-info">
+        <p class="product-category">Bottoms</p>
+        <h3 class="product-name">Stealth Tech Joggers</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹2,799</span>
+          <button class="product-cart-btn" onclick="addToCart('Stealth Joggers',2799,'assets/cargo1.png')"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK VIEW MODAL -->
+<div class="qv-modal" id="qvModal">
+  <button class="qv-close" onclick="document.getElementById('qvModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+  <div class="qv-content">
+    <img src="assets/tshirt1.png" alt="" class="qv-img">
+    <div class="qv-info">
+      <p class="qv-cat">Graphic Tee</p>
+      <h2>Product Name</h2>
+      <p class="qv-price">₹1,799</p>
+      <p class="qv-desc">Premium 300 GSM cotton. Oversized fit with drop shoulders. Designer graphic print by independent artists.</p>
+      <p style="font-size:0.75rem;color:var(--text3);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1px;">Select Size</p>
+      <div class="qv-sizes">
+        <button>S</button><button class="active">M</button><button>L</button><button>XL</button><button>XXL</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="addToCart(this.closest('.qv-info').querySelector('h2').textContent, parseInt(this.closest('.qv-info').querySelector('.qv-price').textContent.replace(/[^0-9]/g,'')))">Add to Cart <i class="fa-solid fa-bag-shopping"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="search-modal" id="searchModal">
+  <div class="search-modal-content">
+    <button class="search-close" id="searchClose"><i class="fa-solid fa-xmark"></i></button>
+    <input type="text" class="search-input" placeholder="Search products...">
+    <div class="search-tags"><span>Graphic Tees</span><span>Hoodies</span><span>Limited Edition</span></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-bottom" style="border:none;padding-top:0;">
+    <p>&copy; 2026 CLUELESS. All rights reserved.</p>
+    <div class="footer-payments"><span>VISA</span><span>MASTERCARD</span><span>UPI</span><span>COD</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

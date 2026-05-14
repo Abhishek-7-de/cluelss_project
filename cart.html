@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — CLUELESS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <a href="index.html"><img src="assets/logo.png" alt="CLUELESS" class="nav-logo"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a>
+    <a href="designers.html">Designers</a><a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-actions">
+    <a href="cart.html" class="nav-icon active"><i class="fa-solid fa-bag-shopping"></i><span class="badge">0</span></a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="designers.html">Designers</a><a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>Your <span style="color:var(--accent)">Cart</span></h1>
+  <p>Review your selected items before checkout</p>
+</div>
+
+<section class="section" style="min-height:60vh;">
+  <div class="cart-container" id="cartContainer">
+    <!-- Rendered via JS -->
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="border:none;padding-top:0;">
+    <p>&copy; 2026 CLUELESS. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js"></script>
+<script>
+function renderCart() {
+  const container = document.getElementById('cartContainer');
+  if (!cart || cart.length === 0) {
+    container.innerHTML = `
+      <div class="cart-empty">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything to your cart yet.</p>
+        <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+      </div>
+    `;
+    return;
+  }
+
+  let html = '';
+  cart.forEach((item, i) => {
+    html += `
+      <div class="cart-item">
+        <img src="${item.img || 'assets/tshirt1.png'}" alt="${item.name}">
+        <div class="cart-item-info">
+          <h3>${item.name}</h3>
+          <p>Size: M</p>
+        </div>
+        <div class="cart-qty">
+          <button onclick="updateQty(${i}, -1)"><i class="fa-solid fa-minus"></i></button>
+          <span>${item.qty}</span>
+          <button onclick="updateQty(${i}, 1)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div class="cart-price">₹${(item.price * item.qty).toLocaleString()}</div>
+        <div class="cart-remove" onclick="removeFromCart(${i})"><i class="fa-solid fa-trash"></i></div>
+      </div>
+    `;
+  });
+
+  const total = getCartTotal();
+  html += `
+    <div class="cart-summary">
+      <div class="cart-summary-row"><span>Subtotal</span><span>₹${total.toLocaleString()}</span></div>
+      <div class="cart-summary-row"><span>Shipping</span><span>Free</span></div>
+      <div class="cart-summary-row total"><span>Total</span><span style="color:var(--accent)">₹${total.toLocaleString()}</span></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:1.5rem;" onclick="checkout()">Proceed to Checkout <i class="fa-solid fa-lock"></i></button>
+    </div>
+  `;
+  container.innerHTML = html;
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('Processing checkout...');
+  setTimeout(() => {
+    cart = [];
+    saveCart();
+    renderCart();
+    showToast('Order placed successfully! Redirecting...');
+    setTimeout(() => window.location.href = 'index.html', 2000);
+  }, 1500);
+}
+
+// Initial render
+document.addEventListener('DOMContentLoaded', renderCart);
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Dashboard — CLUELESS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <a href="index.html"><img src="assets/logo.png" alt="CLUELESS" class="nav-logo"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a>
+    <a href="designers.html">Designers</a><a href="dashboard.html" class="active">Dashboard</a>
+  </div>
+  <div class="nav-actions">
+    <a href="cart.html" class="nav-icon"><i class="fa-solid fa-bag-shopping"></i><span class="badge">0</span></a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="designers.html">Designers</a><a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>Creator <span style="color:var(--accent)">Dashboard</span></h1>
+  <p>Track your designs, sales and earnings in real-time</p>
+</div>
+
+<section class="section">
+  <!-- STATS -->
+  <div class="dash-grid">
+    <div class="dash-card">
+      <div class="label">Total Earnings</div>
+      <div class="value" style="color:var(--accent)">₹24,850</div>
+      <div class="change up"><i class="fa-solid fa-arrow-up"></i> 12.5% this month</div>
+    </div>
+    <div class="dash-card">
+      <div class="label">Products Sold</div>
+      <div class="value">142</div>
+      <div class="change up"><i class="fa-solid fa-arrow-up"></i> 8 this week</div>
+    </div>
+    <div class="dash-card">
+      <div class="label">Active Designs</div>
+      <div class="value">7</div>
+      <div class="change up"><i class="fa-solid fa-arrow-up"></i> 2 pending review</div>
+    </div>
+    <div class="dash-card">
+      <div class="label">Avg. Rating</div>
+      <div class="value" style="color:var(--purple)">4.8 <span style="font-size:0.8rem;">★</span></div>
+      <div class="change up">Top 5% designer</div>
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="dash-chart">
+    <div class="chart-header">
+      <h3>Sales This Month</h3>
+      <div style="display:flex;gap:0.5rem;">
+        <button class="filter-btn btn-sm active">Monthly</button>
+        <button class="filter-btn btn-sm">Weekly</button>
+      </div>
+    </div>
+    <div class="chart-bars">
+      <div class="chart-bar" style="height:45%"><span class="bar-label">Jan</span><span class="bar-value">18</span></div>
+      <div class="chart-bar" style="height:60%"><span class="bar-label">Feb</span><span class="bar-value">24</span></div>
+      <div class="chart-bar" style="height:35%"><span class="bar-label">Mar</span><span class="bar-value">14</span></div>
+      <div class="chart-bar" style="height:80%"><span class="bar-label">Apr</span><span class="bar-value">32</span></div>
+      <div class="chart-bar" style="height:55%"><span class="bar-label">May</span><span class="bar-value">22</span></div>
+      <div class="chart-bar" style="height:90%"><span class="bar-label">Jun</span><span class="bar-value">36</span></div>
+      <div class="chart-bar" style="height:70%"><span class="bar-label">Jul</span><span class="bar-value">28</span></div>
+      <div class="chart-bar" style="height:95%"><span class="bar-label">Aug</span><span class="bar-value">38</span></div>
+      <div class="chart-bar" style="height:65%"><span class="bar-label">Sep</span><span class="bar-value">26</span></div>
+      <div class="chart-bar" style="height:75%"><span class="bar-label">Oct</span><span class="bar-value">30</span></div>
+      <div class="chart-bar" style="height:50%"><span class="bar-label">Nov</span><span class="bar-value">20</span></div>
+      <div class="chart-bar" style="height:85%"><span class="bar-label">Dec</span><span class="bar-value">34</span></div>
+    </div>
+  </div>
+
+  <!-- SALES TABLE -->
+  <div class="dash-chart" style="margin-top:2rem;padding:0;">
+    <div class="chart-header" style="padding:1.5rem 2rem 0;">
+      <h3>Design Performance</h3>
+    </div>
+    <div class="dash-table-wrap" style="border:none;border-radius:0;">
+      <table class="dash-table">
+        <thead>
+          <tr><th>Product</th><th>Sales</th><th>Revenue</th><th>Rating</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="product-cell"><img src="assets/tshirt1.png" class="product-thumb" alt="">Glitch Art Tee</div></td>
+            <td>48</td><td style="color:var(--accent)">₹8,640</td><td>4.9 ★</td>
+            <td><span class="product-badge" style="position:static;">Live</span></td>
+          </tr>
+          <tr>
+            <td><div class="product-cell"><img src="assets/tshirt2.png" class="product-thumb" alt="">Minimal Type Tee</div></td>
+            <td>35</td><td style="color:var(--accent)">₹6,300</td><td>4.7 ★</td>
+            <td><span class="product-badge" style="position:static;">Live</span></td>
+          </tr>
+          <tr>
+            <td><div class="product-cell"><img src="assets/hoodie1.png" class="product-thumb" alt="">Shadow Hoodie</div></td>
+            <td>28</td><td style="color:var(--accent)">₹5,040</td><td>4.8 ★</td>
+            <td><span class="product-badge" style="position:static;">Live</span></td>
+          </tr>
+          <tr>
+            <td><div class="product-cell"><img src="assets/cargo1.png" class="product-thumb" alt="">Tactical Cargo</div></td>
+            <td>21</td><td style="color:var(--accent)">₹3,780</td><td>4.6 ★</td>
+            <td><span class="product-badge" style="position:static;background:var(--purple);">New</span></td>
+          </tr>
+          <tr>
+            <td><div class="product-cell"><img src="assets/tshirt1.png" class="product-thumb" alt="">Chaos Theory</div></td>
+            <td>10</td><td style="color:var(--accent)">₹1,800</td><td>—</td>
+            <td><span class="product-badge" style="position:static;background:var(--text3);">Review</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="border:none;padding-top:0;">
+    <p>&copy; 2026 CLUELESS. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

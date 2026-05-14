@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CLUELESS — Redefining Streetwear Culture</title>
+  <meta name="description" content="CLUELESS is a designer-driven streetwear platform where artists create, fans wear, and culture thrives. Shop premium graphic tees, hoodies & more.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="index.html"><img src="assets/logo.png" alt="CLUELESS" class="nav-logo"></a>
+  <div class="nav-links">
+    <a href="index.html" class="active">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="designers.html">Designers</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="nav-actions">
+    <a href="#" class="nav-icon" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></a>
+    <a href="#" class="nav-icon"><i class="fa-regular fa-user"></i></a>
+    <a href="cart.html" class="nav-icon"><i class="fa-solid fa-bag-shopping"></i><span class="badge">0</span></a>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="shop.html">Shop</a>
+  <a href="designers.html">Designers</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="#about">About</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Season 01 — Now Live</span>
+    <h1 class="hero-title">WEAR<br>THE <span class="accent">CULTURE</span></h1>
+    <p class="hero-sub">Where designers create, fans wear, and every purchase fuels the next wave of streetwear artistry.</p>
+    <div class="hero-btns">
+      <a href="shop.html" class="btn btn-primary">Shop Collection <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="designers.html" class="btn btn-outline">Submit Your Design</a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="dot"></span>STREETWEAR</span>
+    <span class="marquee-item"><span class="dot"></span>DESIGNER DRIVEN</span>
+    <span class="marquee-item"><span class="dot"></span>PREMIUM QUALITY</span>
+    <span class="marquee-item"><span class="dot"></span>LIMITED DROPS</span>
+    <span class="marquee-item"><span class="dot"></span>CULTURE FIRST</span>
+    <span class="marquee-item"><span class="dot"></span>STREETWEAR</span>
+    <span class="marquee-item"><span class="dot"></span>DESIGNER DRIVEN</span>
+    <span class="marquee-item"><span class="dot"></span>PREMIUM QUALITY</span>
+    <span class="marquee-item"><span class="dot"></span>LIMITED DROPS</span>
+    <span class="marquee-item"><span class="dot"></span>CULTURE FIRST</span>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section" id="featured">
+  <div class="section-header">
+    <span class="section-tag">New Arrivals</span>
+    <h2 class="section-title">Trending Now</h2>
+    <p class="section-sub">Curated picks from our latest designer drops</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card" data-aos="fade-up">
+      <span class="product-badge">New</span>
+      <img src="assets/tshirt1.png" alt="Glitch Art Tee" class="product-img">
+      <div class="product-overlay">
+        <button class="btn btn-sm btn-ghost">Quick View</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Graphic Tee</p>
+        <h3 class="product-name">Glitch Art Oversized Tee</h3>
+        <div class="product-bottom">
+          <span class="product-price"><span class="old">₹2,499</span> ₹1,799</span>
+          <button class="product-cart-btn" onclick="addToCart('Glitch Art Tee',1799)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-aos="fade-up" data-aos-delay="100">
+      <img src="assets/tshirt2.png" alt="Minimal Type Tee" class="product-img">
+      <div class="product-overlay">
+        <button class="btn btn-sm btn-ghost">Quick View</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Graphic Tee</p>
+        <h3 class="product-name">Minimal Typography Tee</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹1,999</span>
+          <button class="product-cart-btn" onclick="addToCart('Minimal Type Tee',1999)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-aos="fade-up" data-aos-delay="200">
+      <span class="product-badge">Hot</span>
+      <img src="assets/hoodie1.png" alt="Shadow Hoodie" class="product-img">
+      <div class="product-overlay">
+        <button class="btn btn-sm btn-ghost">Quick View</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Hoodie</p>
+        <h3 class="product-name">Shadow Embroidered Hoodie</h3>
+        <div class="product-bottom">
+          <span class="product-price"><span class="old">₹3,999</span> ₹2,999</span>
+          <button class="product-cart-btn" onclick="addToCart('Shadow Hoodie',2999)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card" data-aos="fade-up" data-aos-delay="300">
+      <img src="assets/cargo1.png" alt="Tactical Cargo" class="product-img">
+      <div class="product-overlay">
+        <button class="btn btn-sm btn-ghost">Quick View</button>
+      </div>
+      <div class="product-info">
+        <p class="product-category">Bottoms</p>
+        <h3 class="product-name">Tactical Cargo Pants</h3>
+        <div class="product-bottom">
+          <span class="product-price">₹3,499</span>
+          <button class="product-cart-btn" onclick="addToCart('Tactical Cargo',3499)"><i class="fa-solid fa-plus"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="shop.html" class="btn btn-outline">View All Products <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- WARDROBE 3D -->
+<section class="section wardrobe-section">
+  <div class="section-header">
+    <span class="section-tag">Interactive</span>
+    <h2 class="section-title">The Digital Wardrobe</h2>
+    <p class="section-sub">Click to open and explore our latest fits</p>
+  </div>
+  <div class="wardrobe-container">
+    <div class="wardrobe-3d">
+      <div class="wardrobe" id="wardrobe">
+        <div class="wardrobe-door wardrobe-door-left"><div class="handle"></div></div>
+        <div class="wardrobe-door wardrobe-door-right"><div class="handle"></div></div>
+        <div class="wardrobe-inside">
+          <div class="wardrobe-item"><img src="assets/tshirt1.png" alt="Tee"><span>Graphic Tee</span></div>
+          <div class="wardrobe-item"><img src="assets/hoodie1.png" alt="Hoodie"><span>Hoodie</span></div>
+          <div class="wardrobe-item"><img src="assets/tshirt2.png" alt="Tee"><span>Minimal Tee</span></div>
+          <div class="wardrobe-item"><img src="assets/cargo1.png" alt="Cargo"><span>Cargo</span></div>
+          <div class="wardrobe-item"><img src="assets/tshirt1.png" alt="Tee"><span>Oversized</span></div>
+          <div class="wardrobe-item"><img src="assets/hoodie1.png" alt="Hoodie"><span>Pullover</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="wardrobe-info">
+      <h3>Your Personal <span style="color:var(--accent)">Digital Closet</span></h3>
+      <p>Explore our curated collections in an immersive 3D experience. Click on any item to view details, try different colorways, and add to your cart instantly.</p>
+      <div class="wardrobe-cta" onclick="document.getElementById('wardrobe').classList.toggle('open')">
+        <i class="fa-solid fa-hand-pointer"></i> Click the wardrobe to open
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="about">
+  <div class="section-header">
+    <span class="section-tag">The Platform</span>
+    <h2 class="section-title">How CLUELESS Works</h2>
+    <p class="section-sub">A new era of designer-driven streetwear</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-pen-nib"></i></div>
+      <h3>Design & Upload</h3>
+      <p>Artists upload their unique designs through our creator dashboard. Choose styles, placements, and preview on different garments instantly.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-shirt"></i></div>
+      <h3>We Print & Ship</h3>
+      <p>Premium DTG printing on 300 GSM cotton. We handle production, packaging and shipping — you focus on creating art.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <h3>Track & Earn</h3>
+      <p>Real-time sales tracking on your dashboard. Watch your designs sell and earn royalties on every single purchase made.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGNER CTA -->
+<section class="section">
+  <div class="designer-cta">
+    <div>
+      <h2>Got a design? <span style="color:var(--accent)">Let's print it.</span></h2>
+      <p>Join our community of 200+ independent designers. Upload your artwork, we'll handle the rest. You earn royalties on every sale — no upfront costs, no inventory risk.</p>
+      <div class="hero-btns" style="justify-content:flex-start;">
+        <a href="designers.html" class="btn btn-primary">Start Designing <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="#" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="designer-stats">
+      <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Designers</div></div>
+      <div class="stat"><div class="stat-num">5K+</div><div class="stat-label">Products Sold</div></div>
+      <div class="stat"><div class="stat-num">₹12L+</div><div class="stat-label">Paid Out</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" style="text-align:center;">
+  <div class="section-header">
+    <span class="section-tag">Stay in the loop</span>
+    <h2 class="section-title">Join the Drop List</h2>
+    <p class="section-sub">Be first to know about new designer drops, exclusive collabs, and limited editions</p>
+  </div>
+  <form class="newsletter-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓';this.querySelector('button').style.background='var(--success)';">
+    <input type="email" placeholder="your@email.com" required>
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="assets/logo.png" alt="CLUELESS" style="height:35px;margin-bottom:0.5rem;">
+      <p>Designer-driven streetwear for the culture. Where artists create and fans wear the future.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#"><i class="fa-brands fa-discord"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="shop.html">All Products</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Best Sellers</a>
+      <a href="#">T-Shirts</a>
+      <a href="#">Hoodies</a>
+    </div>
+    <div class="footer-col">
+      <h4>Designers</h4>
+      <a href="designers.html">Submit a Design</a>
+      <a href="dashboard.html">Creator Dashboard</a>
+      <a href="#">Guidelines</a>
+      <a href="#">Royalty Info</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#">Size Guide</a>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 CLUELESS. All rights reserved.</p>
+    <div class="footer-payments">
+      <span>VISA</span><span>MASTERCARD</span><span>UPI</span><span>COD</span>
+    </div>
+  </div>
+</footer>
+
+<!-- SEARCH MODAL -->
+<div class="search-modal" id="searchModal">
+  <div class="search-modal-content">
+    <button class="search-close" id="searchClose"><i class="fa-solid fa-xmark"></i></button>
+    <input type="text" class="search-input" placeholder="Search products, designers..." autofocus>
+    <div class="search-tags">
+      <span>Graphic Tees</span><span>Hoodies</span><span>New Arrivals</span><span>Limited Edition</span>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

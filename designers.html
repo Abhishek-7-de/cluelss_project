@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your Design — CLUELESS</title>
+  <meta name="description" content="Upload your artwork and see it applied to different garments. Join CLUELESS as a designer and earn royalties.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <a href="index.html"><img src="assets/logo.png" alt="CLUELESS" class="nav-logo"></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a>
+    <a href="designers.html" class="active">Designers</a><a href="dashboard.html">Dashboard</a>
+  </div>
+  <div class="nav-actions">
+    <a href="cart.html" class="nav-icon"><i class="fa-solid fa-bag-shopping"></i><span class="badge">0</span></a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="designers.html">Designers</a><a href="dashboard.html">Dashboard</a>
+</div>
+
+<div class="page-header">
+  <h1>Submit Your <span style="color:var(--accent)">Design</span></h1>
+  <p>Upload your artwork and preview it on different garment styles instantly</p>
+</div>
+
+<section class="section">
+  <div class="upload-section">
+    <!-- STEP 1: UPLOAD -->
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" accept="image/*" id="designInput">
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      <h3>Drag & drop your design</h3>
+      <p>or click to browse — PNG, JPG, SVG (max 10MB)</p>
+    </div>
+
+    <!-- PREVIEW -->
+    <div id="previewSection" style="display:none;">
+      <div class="section-header" style="margin-top:3rem;">
+        <span class="section-tag">Preview</span>
+        <h2 class="section-title" style="font-size:1.8rem;">Your Design on Different Styles</h2>
+        <p class="section-sub">See how your artwork looks on various garments</p>
+      </div>
+      <div class="preview-grid" id="previewGrid"></div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="btn btn-primary" onclick="submitDesign()">Submit for Review <i class="fa-solid fa-paper-plane"></i></button>
+        <button class="btn btn-outline" onclick="resetUpload()" style="margin-left:0.5rem;">Upload New</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="section" style="background:var(--bg2);">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-upload"></i></div>
+      <h3>Upload Artwork</h3>
+      <p>Upload any design — illustration, typography, abstract art. We accept PNG, JPG and SVG formats.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3>Auto-Preview</h3>
+      <p>Instantly see your design on crew necks, collar tees, oversized fits, hoodies, and more garment styles.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+      <h3>Earn Royalties</h3>
+      <p>Get 15-25% royalty on every sale. Track earnings in real-time from your creator dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-bottom" style="border:none;padding-top:0;">
+    <p>&copy; 2026 CLUELESS. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js"></script>
+<script>
+const garmentStyles = [
+  { name: 'Crew Neck Tee', color: '#1a1a1a', type: 'crew' },
+  { name: 'Oversized Tee', color: '#f5f5f5', type: 'oversized' },
+  { name: 'Collar Polo', color: '#1a1a1a', type: 'collar' },
+  { name: 'V-Neck Tee', color: '#2d2d2d', type: 'vneck' },
+  { name: 'Hoodie', color: '#1a1a1a', type: 'hoodie' },
+  { name: 'Sweatshirt', color: '#f5f5f5', type: 'sweatshirt' },
+];
+
+const designInput = document.getElementById('designInput');
+const previewSection = document.getElementById('previewSection');
+const previewGrid = document.getElementById('previewGrid');
+let uploadedDesign = null;
+
+designInput.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    uploadedDesign = ev.target.result;
+    renderPreviews();
+  };
+  reader.readAsDataURL(file);
+});
+
+function renderPreviews() {
+  previewSection.style.display = 'block';
+  previewGrid.innerHTML = '';
+  garmentStyles.forEach(g => {
+    const card = document.createElement('div');
+    card.className = 'preview-card';
+    const isLight = g.color === '#f5f5f5';
+    card.innerHTML = `
+      <div class="tshirt-preview" style="background:${g.color};">
+        <svg class="tshirt-svg" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          ${getTshirtSVG(g.type, isLight)}
+        </svg>
+        <img src="${uploadedDesign}" class="design-overlay" alt="Your design">
+      </div>
+      <span>${g.name}</span>
+    `;
+    previewGrid.appendChild(card);
+  });
+  document.getElementById('uploadZone').style.display = 'none';
+}
+
+function getTshirtSVG(type, isLight) {
+  const stroke = isLight ? '#ccc' : '#333';
+  const fill = isLight ? '#e8e8e8' : '#222';
+  switch(type) {
+    case 'crew': return `<path d="M60 40 L40 60 L20 55 L35 90 L50 80 L50 220 L150 220 L150 80 L165 90 L180 55 L160 60 L140 40 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M85 40 Q100 55 115 40" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+    case 'oversized': return `<path d="M55 40 L30 65 L10 58 L30 95 L45 82 L42 225 L158 225 L155 82 L170 95 L190 58 L170 65 L145 40 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M82 40 Q100 55 118 40" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+    case 'collar': return `<path d="M60 50 L40 65 L20 60 L35 95 L50 85 L50 220 L150 220 L150 85 L165 95 L180 60 L160 65 L140 50 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M75 50 L90 35 L100 45 L110 35 L125 50" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <line x1="100" y1="45" x2="100" y2="70" stroke="${stroke}" stroke-width="1"/>`;
+    case 'vneck': return `<path d="M60 40 L40 60 L20 55 L35 90 L50 80 L50 220 L150 220 L150 80 L165 90 L180 55 L160 60 L140 40 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M80 40 L100 70 L120 40" fill="none" stroke="${stroke}" stroke-width="1.5"/>`;
+    case 'hoodie': return `<path d="M55 45 L30 70 L10 63 L30 100 L48 88 L45 225 L155 225 L152 88 L170 100 L190 63 L170 70 L145 45 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M82 45 Q100 60 118 45" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <ellipse cx="100" cy="42" rx="22" ry="18" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <rect x="85" y="120" width="30" height="25" rx="4" fill="none" stroke="${stroke}" stroke-width="1"/>`;
+    case 'sweatshirt': return `<path d="M58 42 L35 65 L15 58 L32 95 L48 84 L46 222 L154 222 L152 84 L168 95 L185 58 L165 65 L142 42 Z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
+      <path d="M83 42 Q100 56 117 42" fill="none" stroke="${stroke}" stroke-width="1.5"/>
+      <line x1="46" y1="180" x2="154" y2="180" stroke="${stroke}" stroke-width="1" stroke-dasharray="4"/>`;
+    default: return '';
+  }
+}
+
+function resetUpload() {
+  previewSection.style.display = 'none';
+  document.getElementById('uploadZone').style.display = '';
+  designInput.value = '';
+  uploadedDesign = null;
+}
+
+function submitDesign() {
+  showToast('Design submitted for review! We\'ll notify you within 24 hours. ✓');
+}
+</script>
+</body>
+</html>
